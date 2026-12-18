@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+snapshot.json
+snapshot.csv
+docs/html/.doctrees/
+history.json
