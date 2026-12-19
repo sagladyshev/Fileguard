@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>FileGuard &#8212; документация FileGuard </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=372fde1a"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-fileguard.scanner">
+<span id="fileguard"></span><h1>FileGuard<a class="headerlink" href="#module-fileguard.scanner" title="Ссылка на этот заголовок">¶</a></h1>
+<p>Обход каталога, расчёт хешей и сравнение снимков.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.scanner.check_directory">
+<span class="sig-prename descclassname"><span class="pre">fileguard.scanner.</span></span><span class="sig-name descname"><span class="pre">check_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.scanner.check_directory" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет, что путь указывает на существующий каталог.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>directory</strong> (<em>str</em>) – Путь, заданный пользователем.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Абсолютный путь к каталогу.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.ScanError" title="fileguard.errors.ScanError"><strong>ScanError</strong></a> – Путь пуст или не является каталогом.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.scanner.compare_snapshots">
+<span class="sig-prename descclassname"><span class="pre">fileguard.scanner.</span></span><span class="sig-name descname"><span class="pre">compare_snapshots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.scanner.compare_snapshots" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сравнивает два снимка.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>old</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – Сохранённый снимок.</p></li>
+<li><p><strong>new</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – Текущий снимок.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Пары (путь, статус) по алфавиту.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[tuple[str, str]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.scanner.create_snapshot">
+<span class="sig-prename descclassname"><span class="pre">fileguard.scanner.</span></span><span class="sig-name descname"><span class="pre">create_snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excluded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.scanner.create_snapshot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт снимок каталога.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>directory</strong> (<em>str</em>) – Путь к каталогу.</p></li>
+<li><p><strong>excluded</strong> (<em>tuple</em>) – Пути к файлам, которые нужно пропустить.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Относительный путь файла и его SHA-256.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, str]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.ScanError" title="fileguard.errors.ScanError"><strong>ScanError</strong></a> – Каталог или файл недоступен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.scanner.file_hash">
+<span class="sig-prename descclassname"><span class="pre">fileguard.scanner.</span></span><span class="sig-name descname"><span class="pre">file_hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.scanner.file_hash" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вычисляет SHA-256 файла.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> | </em><em>Path</em>) – Путь к файлу.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Хеш в виде шестнадцатеричной строки.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.ScanError" title="fileguard.errors.ScanError"><strong>ScanError</strong></a> – Файл не удалось прочитать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.scanner.list_files">
+<span class="sig-prename descclassname"><span class="pre">fileguard.scanner.</span></span><span class="sig-name descname"><span class="pre">list_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excluded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.scanner.list_files" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Возвращает все обычные файлы каталога и его подкаталогов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>directory</strong> (<em>str</em>) – Путь к каталогу.</p></li>
+<li><p><strong>excluded</strong> (<em>tuple</em>) – Пути к файлам, которые нужно пропустить.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Отсортированные пути к файлам.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[Path]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.ScanError" title="fileguard.errors.ScanError"><strong>ScanError</strong></a> – Каталог недоступен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.scanner.raise_walk_error">
+<span class="sig-prename descclassname"><span class="pre">fileguard.scanner.</span></span><span class="sig-name descname"><span class="pre">raise_walk_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">error</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.scanner.raise_walk_error" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Прерывает обход, если подкаталог недоступен.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>error</strong> (<em>OSError</em>) – Ошибка, полученная от os.walk.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.ScanError" title="fileguard.errors.ScanError"><strong>ScanError</strong></a> – Всегда.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.scanner.summarize">
+<span class="sig-prename descclassname"><span class="pre">fileguard.scanner.</span></span><span class="sig-name descname"><span class="pre">summarize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">changes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.scanner.summarize" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Формирует краткую сводку об изменениях.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>changes</strong> (<em>list</em><em>[</em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>]</em>) – Пары (путь, статус).</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Текст для строки состояния.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-fileguard.storage">Сохранение и загрузка снимков и отчётов в JSON и CSV.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.storage.get_format">
+<span class="sig-prename descclassname"><span class="pre">fileguard.storage.</span></span><span class="sig-name descname"><span class="pre">get_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.storage.get_format" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Определяет формат файла по расширению.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – Путь к файлу.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>«json» или «csv».</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.StorageError" title="fileguard.errors.StorageError"><strong>StorageError</strong></a> – Расширение не поддерживается.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.storage.load_snapshot">
+<span class="sig-prename descclassname"><span class="pre">fileguard.storage.</span></span><span class="sig-name descname"><span class="pre">load_snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.storage.load_snapshot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Загружает снимок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – Путь к файлу снимка.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Пути и хеши файлов.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, str]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.StorageError" title="fileguard.errors.StorageError"><strong>StorageError</strong></a> – Снимок отсутствует или повреждён.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.storage.read_rows">
+<span class="sig-prename descclassname"><span class="pre">fileguard.storage.</span></span><span class="sig-name descname"><span class="pre">read_rows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.storage.read_rows" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает таблицу из JSON или CSV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>) – Путь к файлу.</p></li>
+<li><p><strong>fields</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – Ожидаемые названия столбцов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки таблицы.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[tuple[str, str]]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.StorageError" title="fileguard.errors.StorageError"><strong>StorageError</strong></a> – Файл отсутствует или повреждён.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.storage.save_report">
+<span class="sig-prename descclassname"><span class="pre">fileguard.storage.</span></span><span class="sig-name descname"><span class="pre">save_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">changes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.storage.save_report" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет отчёт о проверке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>changes</strong> (<em>list</em><em>[</em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>]</em>) – Пары (путь, статус).</p></li>
+<li><p><strong>path</strong> (<em>str</em>) – Путь к файлу отчёта.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.StorageError" title="fileguard.errors.StorageError"><strong>StorageError</strong></a> – Отчёт не удалось записать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.storage.save_snapshot">
+<span class="sig-prename descclassname"><span class="pre">fileguard.storage.</span></span><span class="sig-name descname"><span class="pre">save_snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snapshot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.storage.save_snapshot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет снимок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>snapshot</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – Пути и хеши файлов.</p></li>
+<li><p><strong>path</strong> (<em>str</em>) – Путь к файлу снимка.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.StorageError" title="fileguard.errors.StorageError"><strong>StorageError</strong></a> – Снимок не удалось записать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.storage.write_rows">
+<span class="sig-prename descclassname"><span class="pre">fileguard.storage.</span></span><span class="sig-name descname"><span class="pre">write_rows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.storage.write_rows" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Записывает таблицу в JSON или CSV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>) – Путь к файлу.</p></li>
+<li><p><strong>fields</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – Названия двух столбцов.</p></li>
+<li><p><strong>rows</strong> (<em>list</em><em>[</em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>]</em>) – Строки таблицы.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.StorageError" title="fileguard.errors.StorageError"><strong>StorageError</strong></a> – Файл не удалось записать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-fileguard.gui">Графический интерфейс на Tkinter.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="fileguard.gui.App">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fileguard.gui.</span></span><span class="sig-name descname"><span class="pre">App</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshot_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">history_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Главное окно приложения.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fileguard.gui.App.root">
+<span class="sig-name descname"><span class="pre">root</span></span><a class="headerlink" href="#fileguard.gui.App.root" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Корневое окно.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tk.Tk</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fileguard.gui.App.snapshot_path">
+<span class="sig-name descname"><span class="pre">snapshot_path</span></span><a class="headerlink" href="#fileguard.gui.App.snapshot_path" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Путь к файлу снимка.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fileguard.gui.App.directory">
+<span class="sig-name descname"><span class="pre">directory</span></span><a class="headerlink" href="#fileguard.gui.App.directory" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выбранный каталог.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tk.StringVar</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fileguard.gui.App.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#fileguard.gui.App.status" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Текст строки состояния.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tk.StringVar</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fileguard.gui.App.history_path">
+<span class="sig-name descname"><span class="pre">history_path</span></span><a class="headerlink" href="#fileguard.gui.App.history_path" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Путь к журналу проверок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fileguard.gui.App.exclude">
+<span class="sig-name descname"><span class="pre">exclude</span></span><a class="headerlink" href="#fileguard.gui.App.exclude" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Маски исключения.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tk.StringVar</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fileguard.gui.App.changes">
+<span class="sig-name descname"><span class="pre">changes</span></span><a class="headerlink" href="#fileguard.gui.App.changes" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Результат последней проверки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fileguard.gui.App.table">
+<span class="sig-name descname"><span class="pre">table</span></span><a class="headerlink" href="#fileguard.gui.App.table" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Таблица результатов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ttk.Treeview</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.browse">
+<span class="sig-name descname"><span class="pre">browse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.browse" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Открывает диалог выбора каталога.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.build_buttons">
+<span class="sig-name descname"><span class="pre">build_buttons</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.build_buttons" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт кнопки действий.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.build_exclude_row">
+<span class="sig-name descname"><span class="pre">build_exclude_row</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.build_exclude_row" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт поле для масок исключения.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.build_path_row">
+<span class="sig-name descname"><span class="pre">build_path_row</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.build_path_row" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт поле выбора каталога и кнопку «Обзор».</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.build_status_bar">
+<span class="sig-name descname"><span class="pre">build_status_bar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.build_status_bar" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт строку состояния.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.build_table">
+<span class="sig-name descname"><span class="pre">build_table</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.build_table" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт таблицу результатов с полосой прокрутки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Созданная таблица.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>ttk.Treeview</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.check">
+<span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.check" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сравнивает каталог с сохранённым снимком.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.export_report">
+<span class="sig-name descname"><span class="pre">export_report</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.export_report" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет результат последней проверки.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.make_snapshot">
+<span class="sig-name descname"><span class="pre">make_snapshot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.make_snapshot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт и сохраняет снимок.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.reset_results">
+<span class="sig-name descname"><span class="pre">reset_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.reset_results" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Очищает устаревшие результаты.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*_args</strong> – Служебные аргументы Tkinter.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.show_error">
+<span class="sig-name descname"><span class="pre">show_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">error</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.show_error" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показывает сообщение об ошибке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>error</strong> (<a class="reference internal" href="#fileguard.errors.FileGuardError" title="fileguard.errors.FileGuardError"><em>FileGuardError</em></a>) – Перехваченное исключение.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fileguard.gui.App.take_snapshot">
+<span class="sig-name descname"><span class="pre">take_snapshot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.gui.App.take_snapshot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Снимает текущее состояние выбранного каталога.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Пути и хеши файлов.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, str]</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fileguard.errors.FileGuardError" title="fileguard.errors.FileGuardError"><strong>FileGuardError</strong></a> – Каталог или файл недоступен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-fileguard.errors">Исключения приложения.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="fileguard.errors.FileGuardError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fileguard.errors.</span></span><span class="sig-name descname"><span class="pre">FileGuardError</span></span><a class="headerlink" href="#fileguard.errors.FileGuardError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовое исключение приложения.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fileguard.errors.FilterError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fileguard.errors.</span></span><span class="sig-name descname"><span class="pre">FilterError</span></span><a class="headerlink" href="#fileguard.errors.FilterError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ошибка чтения файла масок.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fileguard.errors.ScanError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fileguard.errors.</span></span><span class="sig-name descname"><span class="pre">ScanError</span></span><a class="headerlink" href="#fileguard.errors.ScanError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ошибка чтения каталога или файла.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fileguard.errors.StorageError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fileguard.errors.</span></span><span class="sig-name descname"><span class="pre">StorageError</span></span><a class="headerlink" href="#fileguard.errors.StorageError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ошибка чтения или записи снимка и отчёта.</p>
+</dd></dl>
+
+<p id="module-main">Точка входа приложения.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="main.main">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#main.main" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает консольный режим или окно.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.parse_args">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">parse_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#main.parse_args" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Разбирает аргументы командной строки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – Аргументы без имени программы.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Поля directory, snapshot, history.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>argparse.Namespace</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-fileguard.filters">Маски исключения файлов и поиск дубликатов.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.filters.apply_patterns">
+<span class="sig-prename descclassname"><span class="pre">fileguard.filters.</span></span><span class="sig-name descname"><span class="pre">apply_patterns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snapshot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patterns</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.filters.apply_patterns" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Убирает из снимка исключённые файлы.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>snapshot</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – Пути и хеши.</p></li>
+<li><p><strong>patterns</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>) – Маски.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Отфильтрованный снимок.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.filters.find_duplicates">
+<span class="sig-prename descclassname"><span class="pre">fileguard.filters.</span></span><span class="sig-name descname"><span class="pre">find_duplicates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snapshot</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.filters.find_duplicates" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Находит файлы с одинаковым содержимым.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>snapshot</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – Пути и хеши.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Группы путей одинаковых файлов.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[list[str]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.filters.is_excluded">
+<span class="sig-prename descclassname"><span class="pre">fileguard.filters.</span></span><span class="sig-name descname"><span class="pre">is_excluded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relative_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patterns</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.filters.is_excluded" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет, подходит ли путь под одну из масок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>relative_path</strong> (<em>str</em>) – Путь относительно каталога.</p></li>
+<li><p><strong>patterns</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>) – Маски.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>True, если файл нужно пропустить.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.filters.load_patterns">
+<span class="sig-prename descclassname"><span class="pre">fileguard.filters.</span></span><span class="sig-name descname"><span class="pre">load_patterns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.filters.load_patterns" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает маски из файла.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – Путь к файлу; пустая строка означает «нет файла».</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Список масок.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.FilterError" title="fileguard.errors.FilterError"><strong>FilterError</strong></a> – Файл не удалось прочитать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.filters.parse_patterns">
+<span class="sig-prename descclassname"><span class="pre">fileguard.filters.</span></span><span class="sig-name descname"><span class="pre">parse_patterns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.filters.parse_patterns" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Разбирает строку с масками через запятую или с новой строки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – Например, «<em>.log, temp/</em>».</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Маски без пустых значений и комментариев.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-fileguard.history">Журнал выполненных проверок.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.history.add_record">
+<span class="sig-prename descclassname"><span class="pre">fileguard.history.</span></span><span class="sig-name descname"><span class="pre">add_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.history.add_record" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Добавляет запись, сохраняя только последние MAX_RECORDS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>) – Путь к файлу журнала.</p></li>
+<li><p><strong>record</strong> (<em>dict</em>) – Новая запись.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.StorageError" title="fileguard.errors.StorageError"><strong>StorageError</strong></a> – Журнал не удалось прочитать или записать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.history.format_history">
+<span class="sig-prename descclassname"><span class="pre">fileguard.history.</span></span><span class="sig-name descname"><span class="pre">format_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">records</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.history.format_history" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Преобразует журнал в текст.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>records</strong> (<em>list</em><em>[</em><em>dict</em><em>]</em>) – Записи журнала.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>По одной строке на проверку.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.history.is_valid_record">
+<span class="sig-prename descclassname"><span class="pre">fileguard.history.</span></span><span class="sig-name descname"><span class="pre">is_valid_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.history.is_valid_record" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет структуру записи журнала.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>record</strong> (<em>object</em>) – Элемент, прочитанный из JSON.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>True, если все поля на месте.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.history.load_history">
+<span class="sig-prename descclassname"><span class="pre">fileguard.history.</span></span><span class="sig-name descname"><span class="pre">load_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.history.load_history" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает журнал.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – Путь к файлу журнала.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Записи; пустой список, если файла ещё нет.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[dict]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.StorageError" title="fileguard.errors.StorageError"><strong>StorageError</strong></a> – Журнал повреждён или недоступен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.history.make_record">
+<span class="sig-prename descclassname"><span class="pre">fileguard.history.</span></span><span class="sig-name descname"><span class="pre">make_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.history.make_record" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Формирует запись о проверке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>directory</strong> (<em>str</em>) – Проверенный каталог.</p></li>
+<li><p><strong>changes</strong> (<em>list</em><em>[</em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>]</em>) – Пары (путь, статус).</p></li>
+<li><p><strong>moment</strong> (<em>datetime</em><em> | </em><em>None</em>) – Время проверки, по умолчанию текущее.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Поля time, directory, new, changed, deleted.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-fileguard.cli">Консольный режим.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.cli.build_parser">
+<span class="sig-prename descclassname"><span class="pre">fileguard.cli.</span></span><span class="sig-name descname"><span class="pre">build_parser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.cli.build_parser" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описывает команды и параметры.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Готовый разборщик.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>argparse.ArgumentParser</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.cli.collect_patterns">
+<span class="sig-prename descclassname"><span class="pre">fileguard.cli.</span></span><span class="sig-name descname"><span class="pre">collect_patterns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.cli.collect_patterns" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Объединяет маски из параметра и файла.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> (<em>argparse.Namespace</em>) – Поля exclude и ignore_file.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Все маски.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.FilterError" title="fileguard.errors.FilterError"><strong>FilterError</strong></a> – Файл масок не прочитан.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.cli.current_snapshot">
+<span class="sig-prename descclassname"><span class="pre">fileguard.cli.</span></span><span class="sig-name descname"><span class="pre">current_snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excluded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.cli.current_snapshot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт снимок с учётом масок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> (<em>argparse.Namespace</em>) – Поле directory и маски.</p></li>
+<li><p><strong>excluded</strong> (<em>tuple</em>) – Служебные файлы.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Пути и хеши.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, str]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fileguard.errors.FileGuardError" title="fileguard.errors.FileGuardError"><strong>FileGuardError</strong></a> – Ошибка чтения.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.cli.run">
+<span class="sig-prename descclassname"><span class="pre">fileguard.cli.</span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.cli.run" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Разбирает аргументы и запускает команду.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>) – Аргументы без имени программы.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Код завершения.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.cli.run_check">
+<span class="sig-prename descclassname"><span class="pre">fileguard.cli.</span></span><span class="sig-name descname"><span class="pre">run_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.cli.run_check" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполняет команду check.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> (<em>argparse.Namespace</em>) – Параметры команды.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>0, если изменений нет, иначе 1.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.cli.run_create">
+<span class="sig-prename descclassname"><span class="pre">fileguard.cli.</span></span><span class="sig-name descname"><span class="pre">run_create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.cli.run_create" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполняет команду create.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> (<em>argparse.Namespace</em>) – Параметры команды.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Код завершения.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.cli.run_duplicates">
+<span class="sig-prename descclassname"><span class="pre">fileguard.cli.</span></span><span class="sig-name descname"><span class="pre">run_duplicates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.cli.run_duplicates" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполняет команду duplicates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> (<em>argparse.Namespace</em>) – Параметры команды.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Код завершения.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fileguard.cli.run_history">
+<span class="sig-prename descclassname"><span class="pre">fileguard.cli.</span></span><span class="sig-name descname"><span class="pre">run_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fileguard.cli.run_history" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполняет команду history.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> (<em>argparse.Namespace</em>) – Поле history.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Код завершения.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="#">FileGuard</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="#">Documentation overview</a><ul>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
